@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materialbestand Aussendienst</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-titel">
+      <h1>Materialbestand</h1>
+      <p class="untertitel">Aussendienst · Lager · Teamleitung</p>
+    </div>
+    <form class="rollenwahl" id="rollenwahl">
+      <label for="rolle">Angemeldet als</label>
+      <select id="rolle" name="rolle"></select>
+    </form>
+    <nav class="navigation" aria-label="Bereiche">
+      <ul id="navigation-liste"></ul>
+    </nav>
+  </header>
+
+  <main id="inhalt">
+    <p id="ladezustand" class="hinweis" role="status">Daten werden geladen …</p>
+    <div id="ladefehler" class="hinweis hinweis-fehler" role="alert" hidden>
+      <p id="ladefehler-text"></p>
+      <button type="button" id="erneut-laden" class="knopf">Erneut versuchen</button>
+    </div>
+
+    <p id="rueckmeldung" class="rueckmeldung" role="status" aria-live="polite"></p>
+
+    <section id="auswertung" class="kennzahlen" aria-labelledby="auswertung-titel" hidden>
+      <h2 id="auswertung-titel" class="visuell-versteckt">Auswertung</h2>
+      <article class="kennzahl"><p class="kennzahl-wert" id="kz-laufend">0</p><p class="kennzahl-text">laufende Nachbestellungen</p></article>
+      <article class="kennzahl"><p class="kennzahl-wert" id="kz-kritisch">0</p><p class="kennzahl-text">kritische Bestände</p></article>
+      <article class="kennzahl"><p class="kennzahl-wert" id="kz-verbraucht">0</p><p class="kennzahl-text">Einheiten verbraucht</p></article>
+    </section>
+
+    <!-- ================= Aussendienst ================= -->
+    <div id="ansicht-AUSSENDIENST" class="ansicht" hidden>
+      <section id="mein-bestand" class="karte breit" aria-labelledby="mein-bestand-titel">
+        <h2 id="mein-bestand-titel">Mein Materialbestand</h2>
+        <form class="filterleiste" id="bestand-filter">
+          <div class="feld">
+            <label for="suche">Artikel suchen</label>
+            <input id="suche" name="suche" type="search" placeholder="z. B. Sicherung">
+          </div>
+          <div class="feld feld-check">
+            <input id="nur-kritisch" name="nurKritisch" type="checkbox">
+            <label for="nur-kritisch">nur kritische</label>
+          </div>
+        </form>
+        <div class="tabellen-rahmen">
+          <table>
+            <thead><tr><th scope="col">Artikel</th><th scope="col">Menge</th><th scope="col">Einheit</th><th scope="col">Mindestbestand</th><th scope="col">Zustand</th></tr></thead>
+            <tbody id="tabelle-mein-bestand"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="verbrauch" class="karte" aria-labelledby="verbrauch-titel">
+        <h2 id="verbrauch-titel">Verbrauch erfassen</h2>
+        <form id="form-verbrauch" novalidate>
+          <div class="feld">
+            <label for="verbrauch-artikel">Artikel</label>
+            <select id="verbrauch-artikel" name="artikel" required aria-describedby="fehler-verbrauch-artikel"></select>
+            <p class="feldfehler" id="fehler-verbrauch-artikel"></p>
+          </div>
+          <div class="feld">
+            <label for="verbrauch-menge">Verbrauchte Menge</label>
+            <input id="verbrauch-menge" name="menge" type="number" min="1" step="1" required aria-describedby="fehler-verbrauch-menge">
+            <p class="feldfehler" id="fehler-verbrauch-menge"></p>
+          </div>
+          <button type="submit" class="knopf">Verbrauch buchen</button>
+        </form>
+      </section>
+
+      <section id="nachbestellen" class="karte" aria-labelledby="nachbestellen-titel">
+        <h2 id="nachbestellen-titel">Material nachbestellen</h2>
+        <form id="form-nachbestellen" novalidate>
+          <div class="feld">
+            <label for="bestell-artikel">Artikel</label>
+            <select id="bestell-artikel" name="artikel" required aria-describedby="fehler-bestell-artikel"></select>
+            <p class="feldfehler" id="fehler-bestell-artikel"></p>
+          </div>
+          <div class="feld">
+            <label for="bestell-menge">Gewünschte Menge</label>
+            <input id="bestell-menge" name="menge" type="number" min="1" step="1" required aria-describedby="fehler-bestell-menge">
+            <p class="feldfehler" id="fehler-bestell-menge"></p>
+          </div>
+          <button type="submit" class="knopf">Nachbestellung absenden</button>
+        </form>
+      </section>
+
+      <section id="meine-bestellungen" class="karte breit" aria-labelledby="meine-bestellungen-titel">
+        <h2 id="meine-bestellungen-titel">Meine Nachbestellungen</h2>
+        <div class="tabellen-rahmen">
+          <table>
+            <thead><tr><th scope="col">Nr.</th><th scope="col">Artikel</th><th scope="col">Menge</th><th scope="col">Erstellt</th><th scope="col">Status</th><th scope="col">Aktionen</th></tr></thead>
+            <tbody id="tabelle-meine-bestellungen"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= Lager ================= -->
+    <div id="ansicht-LAGER" class="ansicht" hidden>
+      <section id="lager-bestellungen" class="karte breit" aria-labelledby="lager-bestellungen-titel">
+        <h2 id="lager-bestellungen-titel">Nachbestellungen bearbeiten</h2>
+        <form class="filterleiste" id="lager-filter">
+          <div class="feld">
+            <label for="filter-status">Status</label>
+            <select id="filter-status" name="status"></select>
+          </div>
+          <div class="feld">
+            <label for="filter-mitarbeiter">Mitarbeiter</label>
+            <select id="filter-mitarbeiter" name="mitarbeiterId"></select>
+          </div>
+          <div class="feld">
+            <label for="sortierung">Sortieren nach</label>
+            <select id="sortierung" name="sortierung">
+              <option value="datum">Datum (neueste zuerst)</option>
+              <option value="menge">Menge (grösste zuerst)</option>
+            </select>
+          </div>
+        </form>
+        <div class="tabellen-rahmen">
+          <table>
+            <thead><tr><th scope="col">Nr.</th><th scope="col">Mitarbeiter</th><th scope="col">Artikel</th><th scope="col">Menge</th><th scope="col">Erstellt</th><th scope="col">Status</th><th scope="col">Aktionen</th></tr></thead>
+            <tbody id="tabelle-lager-bestellungen"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="zuordnen" class="karte" aria-labelledby="zuordnen-titel">
+        <h2 id="zuordnen-titel">Material zuordnen</h2>
+        <form id="form-zuordnen" novalidate>
+          <div class="feld">
+            <label for="zuordnen-mitarbeiter">Mitarbeiter</label>
+            <select id="zuordnen-mitarbeiter" name="mitarbeiter" required aria-describedby="fehler-zuordnen-mitarbeiter"></select>
+            <p class="feldfehler" id="fehler-zuordnen-mitarbeiter"></p>
+          </div>
+          <div class="feld">
+            <label for="zuordnen-artikel">Artikel</label>
+            <select id="zuordnen-artikel" name="artikel" required aria-describedby="fehler-zuordnen-artikel"></select>
+            <p class="feldfehler" id="fehler-zuordnen-artikel"></p>
+          </div>
+          <div class="feld">
+            <label for="zuordnen-menge">Ausgegebene Menge</label>
+            <input id="zuordnen-menge" name="menge" type="number" min="1" step="1" required aria-describedby="fehler-zuordnen-menge">
+            <p class="feldfehler" id="fehler-zuordnen-menge"></p>
+          </div>
+          <button type="submit" class="knopf">Material zuordnen</button>
+        </form>
+      </section>
+
+      <section id="lager-bestaende" class="karte" aria-labelledby="lager-bestaende-titel">
+        <h2 id="lager-bestaende-titel">Bestände der Mitarbeiter</h2>
+        <div class="feld">
+          <label for="lager-bestand-mitarbeiter">Mitarbeiter</label>
+          <select id="lager-bestand-mitarbeiter" name="mitarbeiter"></select>
+        </div>
+        <div class="tabellen-rahmen">
+          <table>
+            <thead><tr><th scope="col">Artikel</th><th scope="col">Menge</th><th scope="col">Einheit</th><th scope="col">Zustand</th></tr></thead>
+            <tbody id="tabelle-lager-bestaende"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= Teamleitung ================= -->
+    <div id="ansicht-TEAMLEITUNG" class="ansicht" hidden>
+      <section id="kritische" class="karte breit" aria-labelledby="kritische-titel">
+        <h2 id="kritische-titel">Kritische Bestände</h2>
+        <div class="tabellen-rahmen">
+          <table>
+            <thead><tr><th scope="col">Mitarbeiter</th><th scope="col">Artikel</th><th scope="col">Bestand</th><th scope="col">Mindestbestand</th></tr></thead>
+            <tbody id="tabelle-kritische"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="uebersicht" class="karte" aria-labelledby="uebersicht-titel">
+        <h2 id="uebersicht-titel">Gesamtübersicht</h2>
+        <div class="tabellen-rahmen">
+          <table>
+            <thead><tr><th scope="col">Mitarbeiter</th><th scope="col">Artikel</th><th scope="col">Menge</th><th scope="col">Zustand</th></tr></thead>
+            <tbody id="tabelle-uebersicht"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="bewegungen" class="karte" aria-labelledby="bewegungen-titel">
+        <h2 id="bewegungen-titel">Materialbewegungen</h2>
+        <div class="feld">
+          <label for="bewegung-mitarbeiter">Mitarbeiter</label>
+          <select id="bewegung-mitarbeiter" name="mitarbeiter"></select>
+        </div>
+        <div class="tabellen-rahmen">
+          <table>
+            <thead><tr><th scope="col">Zeit</th><th scope="col">Mitarbeiter</th><th scope="col">Artikel</th><th scope="col">Art</th><th scope="col">Menge</th></tr></thead>
+            <tbody id="tabelle-bewegungen"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-titel">
+    <h2 id="detail-titel">Bestellung</h2>
+    <dl id="detail-daten" class="detail-daten"></dl>
+    <h3>Statusverlauf</h3>
+    <ol id="detail-verlauf" class="verlauf"></ol>
+    <button type="button" class="knopf" id="detail-schliessen">Schliessen</button>
+  </dialog>
+
+  <dialog id="bearbeiten" aria-labelledby="bearbeiten-titel">
+    <h2 id="bearbeiten-titel">Bestellmenge ändern</h2>
+    <form id="form-bearbeiten" novalidate>
+      <input type="hidden" name="bestellId" id="bearbeiten-id">
+      <div class="feld">
+        <label for="bearbeiten-menge">Neue Menge</label>
+        <input id="bearbeiten-menge" name="menge" type="number" min="1" step="1" required aria-describedby="fehler-bearbeiten-menge">
+        <p class="feldfehler" id="fehler-bearbeiten-menge"></p>
+      </div>
+      <div class="knopfreihe">
+        <button type="submit" class="knopf">Speichern</button>
+        <button type="button" class="knopf knopf-zweit" id="bearbeiten-abbrechen">Abbrechen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="fuss">
+    <p>Übungsprojekt WEB I / DTR II · gibb HF Informatik · alle Daten frei erfunden</p>
+    <button type="button" class="knopf knopf-zweit" id="zuruecksetzen">Testdaten zurücksetzen</button>
+  </footer>
+</body>
+</html>

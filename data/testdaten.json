@@ -1,0 +1,534 @@
+{
+  "mitarbeiter": [
+    {
+      "id": "M1",
+      "name": "Lukas Meier"
+    },
+    {
+      "id": "M2",
+      "name": "Sara Keller"
+    },
+    {
+      "id": "M3",
+      "name": "Nino Frei"
+    }
+  ],
+  "artikel": [
+    {
+      "id": "A1",
+      "name": "Leitungsschutzschalter C16",
+      "einheit": "Stk",
+      "mindestbestand": 4
+    },
+    {
+      "id": "A2",
+      "name": "FI-Schutzschalter 40A",
+      "einheit": "Stk",
+      "mindestbestand": 2
+    },
+    {
+      "id": "A3",
+      "name": "Installationskabel 3x1.5 mm²",
+      "einheit": "m",
+      "mindestbestand": 50
+    },
+    {
+      "id": "A4",
+      "name": "Verbindungsklemme 3-polig",
+      "einheit": "Stk",
+      "mindestbestand": 30
+    },
+    {
+      "id": "A5",
+      "name": "Aderendhülsen 1.5 mm²",
+      "einheit": "Stk",
+      "mindestbestand": 100
+    },
+    {
+      "id": "A6",
+      "name": "Kabelbinder 200 mm",
+      "einheit": "Stk",
+      "mindestbestand": 50
+    },
+    {
+      "id": "A7",
+      "name": "Isolierband schwarz",
+      "einheit": "Rolle",
+      "mindestbestand": 3
+    },
+    {
+      "id": "A8",
+      "name": "Abzweigdose AP",
+      "einheit": "Stk",
+      "mindestbestand": 5
+    }
+  ],
+  "bestaende": [
+    {
+      "id": "P1",
+      "mitarbeiterId": "M1",
+      "artikelId": "A1",
+      "menge": 6
+    },
+    {
+      "id": "P2",
+      "mitarbeiterId": "M1",
+      "artikelId": "A2",
+      "menge": 1
+    },
+    {
+      "id": "P3",
+      "mitarbeiterId": "M1",
+      "artikelId": "A3",
+      "menge": 80
+    },
+    {
+      "id": "P4",
+      "mitarbeiterId": "M1",
+      "artikelId": "A4",
+      "menge": 25
+    },
+    {
+      "id": "P5",
+      "mitarbeiterId": "M1",
+      "artikelId": "A6",
+      "menge": 120
+    },
+    {
+      "id": "P6",
+      "mitarbeiterId": "M1",
+      "artikelId": "A7",
+      "menge": 4
+    },
+    {
+      "id": "P7",
+      "mitarbeiterId": "M2",
+      "artikelId": "A1",
+      "menge": 2
+    },
+    {
+      "id": "P8",
+      "mitarbeiterId": "M2",
+      "artikelId": "A3",
+      "menge": 40
+    },
+    {
+      "id": "P9",
+      "mitarbeiterId": "M2",
+      "artikelId": "A5",
+      "menge": 300
+    },
+    {
+      "id": "P10",
+      "mitarbeiterId": "M2",
+      "artikelId": "A8",
+      "menge": 7
+    },
+    {
+      "id": "P11",
+      "mitarbeiterId": "M2",
+      "artikelId": "A7",
+      "menge": 1
+    },
+    {
+      "id": "P12",
+      "mitarbeiterId": "M3",
+      "artikelId": "A2",
+      "menge": 3
+    },
+    {
+      "id": "P13",
+      "mitarbeiterId": "M3",
+      "artikelId": "A4",
+      "menge": 60
+    },
+    {
+      "id": "P14",
+      "mitarbeiterId": "M3",
+      "artikelId": "A6",
+      "menge": 30
+    },
+    {
+      "id": "P15",
+      "mitarbeiterId": "M3",
+      "artikelId": "A8",
+      "menge": 2
+    },
+    {
+      "id": "P16",
+      "mitarbeiterId": "M3",
+      "artikelId": "A5",
+      "menge": 150
+    }
+  ],
+  "bestellungen": [
+    {
+      "id": "B1",
+      "mitarbeiterId": "M1",
+      "artikelId": "A2",
+      "menge": 4,
+      "status": "OFFEN",
+      "erstellt": "2026-12-08T07:15:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-12-08T07:15:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "mitarbeiterId": "M2",
+      "artikelId": "A1",
+      "menge": 6,
+      "status": "OFFEN",
+      "erstellt": "2026-12-09T08:05:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-12-09T08:05:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "mitarbeiterId": "M2",
+      "artikelId": "A7",
+      "menge": 5,
+      "status": "IN_BEARBEITUNG",
+      "erstellt": "2026-12-07T09:30:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-12-07T09:30:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        },
+        {
+          "zeit": "2026-12-07T10:30:00.000Z",
+          "rolle": "LAGER",
+          "von": "OFFEN",
+          "nach": "IN_BEARBEITUNG"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "mitarbeiterId": "M3",
+      "artikelId": "A8",
+      "menge": 10,
+      "status": "BEREIT",
+      "erstellt": "2026-12-04T10:00:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-12-04T10:00:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        },
+        {
+          "zeit": "2026-12-04T11:00:00.000Z",
+          "rolle": "LAGER",
+          "von": "OFFEN",
+          "nach": "IN_BEARBEITUNG"
+        },
+        {
+          "zeit": "2026-12-04T12:00:00.000Z",
+          "rolle": "LAGER",
+          "von": "IN_BEARBEITUNG",
+          "nach": "BEREIT"
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "mitarbeiterId": "M1",
+      "artikelId": "A5",
+      "menge": 200,
+      "status": "AUSGEGEBEN",
+      "erstellt": "2026-11-24T07:45:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-11-24T07:45:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        },
+        {
+          "zeit": "2026-11-24T08:45:00.000Z",
+          "rolle": "LAGER",
+          "von": "OFFEN",
+          "nach": "IN_BEARBEITUNG"
+        },
+        {
+          "zeit": "2026-11-24T09:45:00.000Z",
+          "rolle": "LAGER",
+          "von": "IN_BEARBEITUNG",
+          "nach": "BEREIT"
+        },
+        {
+          "zeit": "2026-11-24T10:45:00.000Z",
+          "rolle": "LAGER",
+          "von": "BEREIT",
+          "nach": "AUSGEGEBEN"
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "mitarbeiterId": "M2",
+      "artikelId": "A3",
+      "menge": 50,
+      "status": "AUSGEGEBEN",
+      "erstellt": "2026-11-26T13:10:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-11-26T13:10:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        },
+        {
+          "zeit": "2026-11-26T14:10:00.000Z",
+          "rolle": "LAGER",
+          "von": "OFFEN",
+          "nach": "IN_BEARBEITUNG"
+        },
+        {
+          "zeit": "2026-11-26T15:10:00.000Z",
+          "rolle": "LAGER",
+          "von": "IN_BEARBEITUNG",
+          "nach": "BEREIT"
+        },
+        {
+          "zeit": "2026-11-26T16:10:00.000Z",
+          "rolle": "LAGER",
+          "von": "BEREIT",
+          "nach": "AUSGEGEBEN"
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "mitarbeiterId": "M3",
+      "artikelId": "A6",
+      "menge": 100,
+      "status": "STORNIERT",
+      "erstellt": "2026-11-28T15:20:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-11-28T15:20:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        },
+        {
+          "zeit": "2026-11-28T16:20:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": "OFFEN",
+          "nach": "STORNIERT"
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "mitarbeiterId": "M3",
+      "artikelId": "A1",
+      "menge": 5,
+      "status": "IN_BEARBEITUNG",
+      "erstellt": "2026-12-05T11:40:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-12-05T11:40:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        },
+        {
+          "zeit": "2026-12-05T12:40:00.000Z",
+          "rolle": "LAGER",
+          "von": "OFFEN",
+          "nach": "IN_BEARBEITUNG"
+        }
+      ]
+    },
+    {
+      "id": "B9",
+      "mitarbeiterId": "M1",
+      "artikelId": "A8",
+      "menge": 4,
+      "status": "BEREIT",
+      "erstellt": "2026-12-02T06:50:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-12-02T06:50:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        },
+        {
+          "zeit": "2026-12-02T07:50:00.000Z",
+          "rolle": "LAGER",
+          "von": "OFFEN",
+          "nach": "IN_BEARBEITUNG"
+        },
+        {
+          "zeit": "2026-12-02T08:50:00.000Z",
+          "rolle": "LAGER",
+          "von": "IN_BEARBEITUNG",
+          "nach": "BEREIT"
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "mitarbeiterId": "M2",
+      "artikelId": "A5",
+      "menge": 100,
+      "status": "STORNIERT",
+      "erstellt": "2026-11-30T12:00:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-11-30T12:00:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        },
+        {
+          "zeit": "2026-11-30T13:00:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": "OFFEN",
+          "nach": "STORNIERT"
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "mitarbeiterId": "M3",
+      "artikelId": "A2",
+      "menge": 2,
+      "status": "AUSGEGEBEN",
+      "erstellt": "2026-11-20T08:30:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-11-20T08:30:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        },
+        {
+          "zeit": "2026-11-20T09:30:00.000Z",
+          "rolle": "LAGER",
+          "von": "OFFEN",
+          "nach": "IN_BEARBEITUNG"
+        },
+        {
+          "zeit": "2026-11-20T10:30:00.000Z",
+          "rolle": "LAGER",
+          "von": "IN_BEARBEITUNG",
+          "nach": "BEREIT"
+        },
+        {
+          "zeit": "2026-11-20T11:30:00.000Z",
+          "rolle": "LAGER",
+          "von": "BEREIT",
+          "nach": "AUSGEGEBEN"
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "mitarbeiterId": "M1",
+      "artikelId": "A3",
+      "menge": 30,
+      "status": "OFFEN",
+      "erstellt": "2026-12-10T14:25:00.000Z",
+      "verlauf": [
+        {
+          "zeit": "2026-12-10T14:25:00.000Z",
+          "rolle": "AUSSENDIENST",
+          "von": null,
+          "nach": "OFFEN"
+        }
+      ]
+    }
+  ],
+  "bewegungen": [
+    {
+      "id": "V1",
+      "zeit": "2026-11-21T09:30:00.000Z",
+      "art": "AUSGABE",
+      "mitarbeiterId": "M3",
+      "artikelId": "A2",
+      "menge": 2
+    },
+    {
+      "id": "V2",
+      "zeit": "2026-11-25T08:40:00.000Z",
+      "art": "AUSGABE",
+      "mitarbeiterId": "M1",
+      "artikelId": "A5",
+      "menge": 200
+    },
+    {
+      "id": "V3",
+      "zeit": "2026-11-27T14:10:00.000Z",
+      "art": "AUSGABE",
+      "mitarbeiterId": "M2",
+      "artikelId": "A3",
+      "menge": 50
+    },
+    {
+      "id": "V4",
+      "zeit": "2026-12-01T10:00:00.000Z",
+      "art": "VERBRAUCH",
+      "mitarbeiterId": "M1",
+      "artikelId": "A5",
+      "menge": -200
+    },
+    {
+      "id": "V5",
+      "zeit": "2026-12-03T16:20:00.000Z",
+      "art": "VERBRAUCH",
+      "mitarbeiterId": "M2",
+      "artikelId": "A1",
+      "menge": -3
+    },
+    {
+      "id": "V6",
+      "zeit": "2026-12-06T11:05:00.000Z",
+      "art": "VERBRAUCH",
+      "mitarbeiterId": "M2",
+      "artikelId": "A7",
+      "menge": -2
+    },
+    {
+      "id": "V7",
+      "zeit": "2026-12-07T15:45:00.000Z",
+      "art": "ZUORDNUNG",
+      "mitarbeiterId": "M3",
+      "artikelId": "A4",
+      "menge": 40
+    },
+    {
+      "id": "V8",
+      "zeit": "2026-12-09T13:30:00.000Z",
+      "art": "VERBRAUCH",
+      "mitarbeiterId": "M1",
+      "artikelId": "A2",
+      "menge": -2
+    },
+    {
+      "id": "V9",
+      "zeit": "2026-12-10T09:15:00.000Z",
+      "art": "VERBRAUCH",
+      "mitarbeiterId": "M3",
+      "artikelId": "A8",
+      "menge": -3
+    }
+  ]
+}

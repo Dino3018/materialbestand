@@ -1,0 +1,403 @@
+/* ========== Design-Token (Custom Properties) ========== */
+:root {
+  --farbe-primaer: #0f5e66;
+  --farbe-primaer-dunkel: #0a464c;
+  --farbe-akzent: #b45309;
+  --farbe-fehler: #b42318;
+  --farbe-erfolg: #15703d;
+  --farbe-flaeche: #f2f6f5;
+  --farbe-karte: #ffffff;
+  --farbe-text: #1c2b2d;
+  --farbe-text-leise: #4a5d5f;
+  --farbe-rand: #cbd6d5;
+  --farbe-fokus: #1d4ed8;
+  --abstand-s: 0.5rem;
+  --abstand-m: 1rem;
+  --abstand-l: 1.5rem;
+  --radius: 0.75rem;
+  --schrift: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  line-height: 1.5;
+  color: var(--farbe-text);
+  background-color: var(--farbe-flaeche);
+}
+
+/* ========== Kopfzeile ========== */
+.kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-m);
+  padding: var(--abstand-m) var(--abstand-l);
+  background-color: var(--farbe-primaer);
+  color: #ffffff;
+}
+
+.kopf h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.untertitel {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.rollenwahl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-s);
+}
+
+.navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-s) var(--abstand-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation a {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ========== Layout ========== */
+main {
+  display: grid;
+  gap: var(--abstand-m);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--abstand-m);
+}
+
+.ansicht {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--abstand-m);
+}
+
+.ansicht[hidden],
+[hidden] {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .ansicht {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .breit {
+    grid-column: 1 / -1;
+  }
+}
+
+.karte {
+  min-width: 0;
+  padding: var(--abstand-m) var(--abstand-l);
+  background-color: var(--farbe-karte);
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius);
+}
+
+.karte h2 {
+  margin-top: 0;
+  color: var(--farbe-primaer);
+  font-size: 1.25rem;
+}
+
+/* ========== Kennzahlen ========== */
+.kennzahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--abstand-m);
+}
+
+.kennzahl {
+  padding: var(--abstand-m);
+  background-color: var(--farbe-karte);
+  border: 1px solid var(--farbe-rand);
+  border-left: 0.35rem solid var(--farbe-primaer);
+  border-radius: var(--radius);
+}
+
+.kennzahl-wert {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.kennzahl-text {
+  margin: 0;
+  color: var(--farbe-text-leise);
+}
+
+/* ========== Formulare ========== */
+form {
+  display: grid;
+  gap: var(--abstand-m);
+}
+
+.filterleiste {
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  align-items: end;
+  margin-bottom: var(--abstand-m);
+}
+
+.feld {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.feld-check {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-s);
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  min-height: 2.5rem;
+  padding: var(--abstand-s);
+  font: inherit;
+  color: var(--farbe-text);
+  background-color: #ffffff;
+  border: 1px solid var(--farbe-text-leise);
+  border-radius: 0.5rem;
+}
+
+input[type="checkbox"] {
+  min-height: auto;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border: 2px solid var(--farbe-fehler);
+}
+
+.feldfehler {
+  margin: 0;
+  min-height: 1.25rem;
+  color: var(--farbe-fehler);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ========== Knöpfe ========== */
+.knopf {
+  min-height: 2.5rem;
+  padding: var(--abstand-s) var(--abstand-m);
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--farbe-primaer);
+  border: 2px solid var(--farbe-primaer);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.knopf:hover {
+  background-color: var(--farbe-primaer-dunkel);
+}
+
+.knopf:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.knopf-zweit {
+  color: var(--farbe-primaer);
+  background-color: #ffffff;
+}
+
+.knopf-zweit:hover {
+  color: #ffffff;
+}
+
+.knopf-klein {
+  min-height: 2rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.knopfgruppe,
+.knopfreihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-s);
+}
+
+/* Sichtbarer Fokus für Tastaturbedienung */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--farbe-fokus);
+  outline-offset: 2px;
+}
+
+.kopf a:focus-visible,
+.kopf select:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ========== Tabellen ========== */
+.tabellen-rahmen {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: var(--abstand-s);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--farbe-rand);
+}
+
+th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--farbe-text-leise);
+}
+
+.leer {
+  color: var(--farbe-text-leise);
+  font-style: italic;
+}
+
+/* ========== Abzeichen ========== */
+.abzeichen {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.kritisch,
+.status-offen {
+  color: var(--farbe-akzent);
+}
+
+.ok,
+.status-ausgegeben {
+  color: var(--farbe-erfolg);
+}
+
+.status-in_bearbeitung,
+.status-bereit {
+  color: var(--farbe-primaer);
+}
+
+.status-storniert {
+  color: var(--farbe-text-leise);
+}
+
+/* ========== Rückmeldungen ========== */
+.hinweis,
+.rueckmeldung {
+  margin: 0;
+  padding: var(--abstand-s) var(--abstand-m);
+  border-radius: var(--radius);
+}
+
+.rueckmeldung:empty {
+  display: none;
+}
+
+.rueckmeldung-erfolg {
+  color: var(--farbe-erfolg);
+  background-color: #e8f5ee;
+  border: 1px solid var(--farbe-erfolg);
+}
+
+.rueckmeldung-fehler,
+.hinweis-fehler {
+  color: var(--farbe-fehler);
+  background-color: #fdecea;
+  border: 1px solid var(--farbe-fehler);
+}
+
+.rueckmeldung-info,
+.hinweis {
+  color: var(--farbe-primaer-dunkel);
+  background-color: #e6f0ef;
+  border: 1px solid var(--farbe-primaer);
+}
+
+/* ========== Dialoge ========== */
+dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: var(--abstand-l);
+  border: 1px solid var(--farbe-rand);
+  border-radius: var(--radius);
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.detail-daten {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem var(--abstand-m);
+}
+
+.detail-daten dt {
+  font-weight: 700;
+}
+
+.detail-daten dd {
+  margin: 0;
+}
+
+.verlauf {
+  padding-left: var(--abstand-l);
+}
+
+/* ========== Fusszeile ========== */
+.fuss {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--abstand-m);
+  padding: var(--abstand-m) var(--abstand-l);
+  color: var(--farbe-text-leise);
+}
+
+.visuell-versteckt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

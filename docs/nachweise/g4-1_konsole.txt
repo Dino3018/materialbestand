@@ -1,0 +1,5 @@
+Konsolenausgabe nach vollständigem Prozessdurchlauf (automatisiert mit Playwright/Chromium, 11.12.2026)
+Ablauf: Verbrauch (inkl. Falscheingaben), Nachbestellung, Menge ändern, Übernehmen, Bereitstellen, Ausgeben, Zuordnen, Verlauf, Rollenwechsel, Neuladen
+
+Fehler aus eigenem Code: 0
+Konsolenmeldungen: keine
